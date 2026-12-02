@@ -22,7 +22,9 @@ def clear_key():
 
 def get_key(force_refresh=False):
     global _cached
-    if not force_refresh and _cached and _cached['expires_at'] > time.time() + 5:
+    if force_refresh:
+        clear_key()
+    if _cached and _cached['expires_at'] > time.time():
         return _cached['api_key']
     url = os.environ.get('KEYGEN_URL', '')
     token = os.environ.get('KEYGEN_TOKEN', '')
@@ -32,8 +34,16 @@ def get_key(force_refresh=False):
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             data = json.loads(response.read().decode('utf-8'))
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError, json.JSONDecodeError):
+    except urllib.error.HTTPError as error:
+        try:
+            data = json.loads(error.read().decode('utf-8'))
+        except (ValueError, UnicodeError):
+            data = None
+        raise_service_error(data)
         raise KeygenError('The AI key service could not be reached.', 'Check KEYGEN_URL, KEYGEN_TOKEN, and the server internet connection.')
+    except (urllib.error.URLError, TimeoutError, ValueError):
+        raise KeygenError('The AI key service could not be reached.', 'Check KEYGEN_URL, KEYGEN_TOKEN, and the server internet connection.')
+    raise_service_error(data)
     api_key = data.get('apiKey') if isinstance(data, dict) else None
     expires_at = data.get('expiresAt') if isinstance(data, dict) else None
     if not isinstance(api_key, str) or not api_key or not expires_at:
@@ -46,3 +56,13 @@ def get_key(force_refresh=False):
         raise KeygenError('The AI key service returned an expired key.', 'Check the MindDo key expiration and try again.')
     _cached = {'api_key': api_key, 'expires_at': expires_epoch}
     return api_key
+
+
+def raise_service_error(data):
+    problem = data.get('error') if isinstance(data, dict) else None
+    if isinstance(problem, dict):
+        raise KeygenError(problem.get('message') or 'The AI key service could not provide a key.', problem.get('fix') or 'Check the MindDo key service settings.')
+
+
+# Same server-only interface as the Node.js helper.
+getKey = get_key

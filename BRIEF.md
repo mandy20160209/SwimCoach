@@ -1,39 +1,31 @@
 # Project brief: SwimCoach
-
 ## The competition
 - I’m entering the Presidential SI Challenge (Standard Track), a national K–12 competition. My age group: Elementary (grades K–5)
 - Judges score only a written entry (a PDF of up to 10 pages) and a video of up to 4 minutes. They reward a clear understanding of the problem and a sensible use of AI.
-- My deadlines: December 18 (5:00 Eastern Time), and December 23 (the deadline of project).
-
+- My deadlines: December18(5:00 eastern Time), and December 23(The deadline of project).
 ## The problem
-- People in swimming groups struggle with their speed because they don’t know the right posture.
+- people in swimming group struggle with their speed because they don't know the posture.
 - Impact area: Something else
-- Why it matters: Their swimming skills will improve, and they can do better.
-- Evidence it’s real: https://pubmed.ncbi.nlm.nih.gov/26839604/
-- What people told me: Person A: “My teacher said I always do the posture wrong, but I really don’t know why.”
-
+- Why it matters (impact): Their swimming skills will be prove better, and they can did good at it.
+- Evidence it’s real: The aim of this study was to investigate the effect of the head position on passive drag with a towing-line experiment in a swimming pool. https://pubmed.ncbi.nlm.nih.gov/26839604/
+- What people told me: Person A:"My teacher said I always do the posture wrong, but I really don't know why."
 ## My solution
-- My AI helps swimmers understand what they may be doing wrong and helps them fix it with a plan.
-- Existing swimming apps can be useful, but SwimCoach will be free, more detailed, and let swimmers describe how they feel so the plan can fit them.
-
-## Safety plan
-- First, swimmers think about their own posture before the app gives an answer, so they keep learning instead of depending on the app for everything.
-- The app must never encourage swimming alone, breath-holding, ignoring pain, or unsafe challenges.
-
+- My AI’s job: My AI helps by telling the swimmers what do they do wrong, and help them fix it, which works better than just figer it out by them self, because they might take so long time to figure it and it can't all be true it might be worse.
+- Tools that already exist, and how mine is different: There are some of the swimming app that was good, but I will not charge for it and it will be more detail and will let them to write what they feel like to make a plan just for them.
+- Safety plan: First, the swimmers can become lazy, because they were not using there brain to think it is all by the app.
+Also, it can become physical safety: A swimmer follows the AI while in the pool, swims alone, holds their breath too long, or ignores pain. To fix it, the app can let the users think first then say it.
 ## My MVP features (build these first, in this order)
-1. Asking the swimmer to describe their posture
-2. Showing videos to fix posture
-3. Learning about the user’s swimming knowledge
-4. Giving correct, safe answers to real questions
-
+1. Scening their posture from their camera
+2. Showing videos to fix their posture
+3. To learn about users swimming knowledge
+4. The AI gives correct, safe answers to real questions.
 ## Maybe later (not yet)
-- Show an AI response in detail about what the user does wrong
-- Ask the user to describe what they notice about their posture
-
+- Show a Ai response to detail what the user do wrong
+- Ask the user if the app can access the user's camera
 ## My AI’s instructions
-- When it answers, users can click a lesson to learn more or watch a posture video if they are unsure.
-- Its job is to ask about the swimmer’s level and problems, make a plan, and suggest a posture video when needed.
-- It talks to people who want to improve their swimming skills, including beginners, in simple and kind language.
-- It must use safe swimming facts, the swimmer’s written description, and trusted posture video resources.
-- It must not give unsafe advice, shame the swimmer, or make a plan above the user’s level.
-- It should explain how better posture can improve swimming skills and speed.
+- When it answers: The users can click learn more lesson, or if the are not sure or don't understand what the Ai say, they can choose watch the posture video.
+- Its job: Ask the the swimming level the user are problems, and make a plan to the users, then if the users are not sure about how to fix their posture and click video, the Ai should be able to show the posture video to the users.
+- Who it talks to and how to sound: The people what to improve their swimming skills, or they don't know how to swim.
+- Facts it must use: Cameras, sounds, Access the YouTube video of showing postures.
+- Rules it must follow: Showing the wrong posture video, make the plans not the level where the users is.
+- How to answer: The Ai will answer how the posture improve their swimming skills and how it works.

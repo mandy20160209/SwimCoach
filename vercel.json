@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/build-public.mjs",
+  "outputDirectory": "public",
+  "fluid": true,
+  "functions": {
+    "api/coach.py": {
+      "maxDuration": 180,
+      "includeFiles": "{BRIEF.md,coach_ai.py,coach_http.py,keygen.py}",
+      "excludeFiles": "{.env,.env.*,**/__pycache__/**,tests/**,sources/**,node_modules/**,server.local*.log,.git/**,.vercel/**}"
+    }
+  }
+}
